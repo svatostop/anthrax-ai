@@ -101,10 +101,10 @@ void anim::base::update_clip(const model::animation::clip& c, clip_info& info, m
             continue;
 
         const int32_t i = ch.node_ind;
-        float weight = info.final_weight * mask_weight[i];
+        float weight = info.final_weight;// * mask_weight[i];
         if (weight <= 0.01 && is_in_mask(info.mask_type, i)) {
-            // continue;
-            weight = 0;// info.mask_weight;
+            continue;
+            // weight = 0;
         }
 
         const auto& s = c.samplers[ch.sampler_index];
